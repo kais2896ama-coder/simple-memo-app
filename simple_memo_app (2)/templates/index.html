@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>かんたんメモ帳</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; padding: 40px 16px; background: #f3f5f9;
+      color: #263247; font-family: system-ui, sans-serif;
+    }
+    main { max-width: 680px; margin: auto; }
+    h1 { text-align: center; margin-bottom: 8px; }
+    .sub { text-align: center; color: #68758a; margin-bottom: 28px; }
+    .panel, .memo {
+      background: white; border-radius: 14px; padding: 20px;
+      box-shadow: 0 4px 16px rgba(30, 50, 80, .07); margin-bottom: 16px;
+    }
+    textarea {
+      width: 100%; min-height: 110px; resize: vertical; padding: 12px;
+      border: 1px solid #ccd4e0; border-radius: 9px; font: inherit;
+    }
+    button {
+      border: 0; border-radius: 9px; padding: 10px 18px;
+      background: #4263eb; color: white; font: inherit; cursor: pointer;
+    }
+    .save { margin-top: 10px; width: 100%; }
+    .memo { white-space: pre-wrap; overflow-wrap: anywhere; }
+    .meta { color: #8792a3; font-size: 12px; margin-top: 12px; }
+    .delete { background: #e5484d; padding: 7px 12px; margin-top: 12px; }
+    .empty { text-align: center; color: #8792a3; padding: 20px; }
+  </style>
+</head>
+<body>
+<main>
+  <h1>📝 かんたんメモ帳</h1>
+  <p class="sub">思いついたことを気軽にメモしよう</p>
+
+  <section class="panel">
+    <form method="post">
+      <textarea name="content" maxlength="2000" placeholder="ここにメモを入力..." required></textarea>
+      <button class="save" type="submit">メモを保存</button>
+    </form>
+  </section>
+
+  <h2>保存したメモ</h2>
+  {% if memos %}
+    {% for memo in memos %}
+      <article class="memo">
+        {{ memo["content"] }}
+        <div class="meta">{{ memo["created_at"] }}</div>
+        <form method="post" action="{{ url_for('delete', memo_id=memo['id']) }}">
+          <button class="delete" type="submit">削除</button>
+        </form>
+      </article>
+    {% endfor %}
+  {% else %}
+    <p class="empty">まだメモはありません。</p>
+  {% endif %}
+</main>
+</body>
+</html>
